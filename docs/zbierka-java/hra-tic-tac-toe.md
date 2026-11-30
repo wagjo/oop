@@ -72,7 +72,7 @@ na reprezentovanie prázdneho políčka.
 
     - `public boolean skontrolujVyhru(char symbol)` - Skontroluje, či daný symbol vyhral (riadky, stĺpce, diagonály)
 
-    Pridajte nasedovnú metódu na nájdenie výherného ťahu:
+    Pridajte nasledovnú metódu na nájdenie výherného ťahu:
 
     ```java
     public int[] najdiVyhernyTah(char symbol) {
