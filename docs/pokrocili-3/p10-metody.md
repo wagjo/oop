@@ -1,6 +1,15 @@
 # Pokročílí 10: Metódy a JSON
 
+<div class="md-has-sidebar" markdown>
+  <main markdown>
 Dnes pokračujeme v objektovo orientovanom programovaní a vysvetlíme si aj prácu s dátovým formátom JSON.
+  </main>
+
+  <aside>
+<i>Prezentácia: <a href="../../assets/p10w.pdf">p10w.pdf</a></i>
+  </aside>
+</div>
+
 
 ## Súkromné atribúty
 
@@ -540,7 +549,7 @@ print(osoba.meno)
 
 !!! warning "Skúšanie a kontrola vedomostí"
 
-    Okruhy otázok na test:
+    Ústne skúšanie:
 
     - Pravidlá pre súkromné atribúty
     - Vymazanie atribútov a metód
@@ -549,3 +558,7 @@ print(osoba.meno)
     - Premenlivý počet argumentov
     - Rozbalenie pri volaní funkcie
     - Načítanie a zápis JSON dát
+
+    Praktické skúšanie
+
+    - Vytvorte triedu Auto so súkromnými atribútmi nazov, znacka a farba. Vytvorte konštruktor a špeciálnu metódu __str__. Vytvorte 3 objekty tejto triedy a vypíšte ich do konzoly.

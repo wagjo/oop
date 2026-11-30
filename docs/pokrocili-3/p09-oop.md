@@ -248,5 +248,5 @@ Názov statická metóda je síce podobný statickej metóde v Jave, avšak stat
 
     Praktické skúšanie:
 
-    - Vytvorte triedu Stvorec s konštruktorom a metódamy obvod a obsah. Vytvorte 2 objekty tejto triedy a vypíšte ich obvod a obsah.
+    - Vytvorte triedu Stvorec s konštruktorom a metódami obvod a obsah. Vytvorte 2 objekty tejto triedy a vypíšte ich obvod a obsah.
     - Vytvorte triedu Osoba s atribútmi meno a priezvisko. Vytvorte konštruktor a metódu `__str__`. Vytvorte 2 objekty tejto triedy a vypíšte ich do konzoly.
