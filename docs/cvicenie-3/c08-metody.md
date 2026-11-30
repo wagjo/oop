@@ -14,7 +14,7 @@ Na dnešnom cvičení si vyskúšame písanie metód. Aby sme robili aj niečo p
 
 Dnešným projektom bude naprogramovať hru Hangman - Obesenec. Ide o známu hru, kedy hráč musí na určitý počet pokusov uhádnuť všetky znaky v hádanom slove.
 
-![Hangman](../assets/tictac.webp){width=400}
+![Hangman](../assets/hangman.jpg){width=400}
 
 Zadanie úlohy:
 
