@@ -46,7 +46,7 @@ nav:
     - 7 - Triedy a metódy: 'cvicenie-3/c07-triedy.md'
     - 8 - Hangman: 'cvicenie-3/c08-metody.md'
     - 9 - Slovník: 'cvicenie-3/c09-konstruktor.md'
-    - 10 - Dedičnosť: 'cvicenie-3/c10-dedicnost.md'
+#    - 10 - Dedičnosť: 'cvicenie-3/c10-dedicnost.md'
 #    - 11 - Polročný projekt: 'cvicenie-3/c11-projekt1.md'
 #    - 12 - JSON a CSV: 'cvicenie-3/c12-json.md'
 #    - 13 - JavaFX: 'cvicenie-3/c13-javafx.md'
