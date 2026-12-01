@@ -1,10 +1,18 @@
 # Teória 11: Dedičnosť
 
+<div class="md-has-sidebar" markdown>
+  <main markdown>
 Ako ďalší koncept objektovo orientovaného programovania si vysvetlíme dedičnosť.
 
 Dedičnosť (anglicky inheritance) je jeden z pilierov objektovo-orientovaného programovania v Jave. Umožňuje triedam zdieľať a rozširovať funkcionalitu iných tried, čo podporuje opätovné použitie kódu, modularitu a hierarchickú štruktúru.
 
 Dedičnosť je kľúčovým konceptom v OOP, ale má veľa rizík a nevýhod. V modernom softvérovom dizajne sa preto jej používanie posunulo smerom k opatrnejšiemu prístupu. Dnešné trendy zdôrazňujú flexibilitu, udržateľnosť a vyhýbanie sa rigidite, čo často vedie k preferovaniu alternatív ako kompozícia (composition).
+</main>
+  <aside>
+<i>Prezentácia: <a href="../../assets/t11w.pdf">t11w.pdf</a></i>
+  </aside>
+</div>
+
 
 ## Dedičnosť
 
@@ -408,11 +416,7 @@ Najčastejší moderný pohľad je "favor composition over inheritance" – prin
 
 !!! warning "Skúšanie a kontrola vedomostí"
 
-    Na ďalšej hodine budeme kontrolovať nasledovné veci:
-
-    - Zapísané poznámky z hodiny vo vašom zošite
-
-    Okruhy otázok na test:
+    Ústne skúšanie:
 
     - Dedičnosť - čo to je
     - Konštruktory pri dedení
