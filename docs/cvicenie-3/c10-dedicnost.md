@@ -1,112 +1,235 @@
 # Cvičenie 10: Dedičnosť
 
-V dnešných úlohách si precvičíme dedičnosť a rozhrania. Dnešné úlohy nie sú definované presne a dopodrobna. Je na vás, aby ste detaily týchto úloh navrhli tak, aby splnili účel tohto zadania a neprinášali do riešenia zbytočnú zložitosť navyše.
+!!! example "Úloha 1 – Vytvor nadtriedu Zviera"
+    Vytvor novú triedu `Zviera` s nasledujúcimi atribútmi a metódami.
 
-K navrhnutým triedam si vytvoríme aj diagram tried v nástroji Mermaid, podľa pravidiel, ktoré sme si vysvetľovali na predchádzajúcich hodinách teórie.
+    ```java
+    class Zviera {
+        protected String meno;
+        protected int vek;
+        protected String druh;
 
-## Správa tovaru v záložni
+        public Zviera(String meno, int vek, String druh) {
+            this.meno = meno;
+            this.vek = vek;
+            this.druh = druh;
+        }
 
-Zadanie úlohy:
+        public void info() {
+            System.out.println(druh + " - meno: " + meno + ", vek: " + vek + " rokov");
+        }
 
-- Navrhnite systém pre správu tovaru v záložni
-- Pre vlastnosti jednotlivých tovarov navrhnite vhodné rozhrania
-- Kategórie tovarov reprezentujte formov tried
-- Vytvorte triedy pre sklad a pre chod záložne
+        public void vydajZvuk() {
+            System.out.println(meno + " vydáva zvuk...");
+        }
 
-!!! example "Úloha 10.1: Základná trieda tovaru"
+        public void nakrmSa() {
+            System.out.println(meno + " sa kŕmi.");
+        }
 
-    Napíšte triedu `Tovar` s nasledovnými atribútmi:
+        public void specialnaSchopnost() {
+            System.out.println(meno + " nemá špeciálnu schopnosť.");
+        }
+    }
+    ```
 
-    - názov
-    - dátum príjmu
-    - stav
-    - trhova cena
-    - zalozna cena
-    - doba splatnosti
+    **Overenie:** Vytvor v `main` objekt `Zviera` a zavolaj metódy `info()` a `vydajZvuk()`.
 
-    Pre atribúty vytvorte getter metódy a vytvorte konštruktor.
+!!! example "Úloha 2 – Vytvor podtriedu Pes"
+    Vytvor triedu `Pes`, ktorá dedí od `Zviera`.  
+    Pridaj atribút `plemeno` a vlastné metódy.
 
-    Vytvorte metódu main pre otestovanie funkčnosti.
+    ```java
+    class Pes extends Zviera {
+        private String plemeno;
 
-!!! example "Úloha 10.2: Rozhrania kategórii tovarov"
+        public Pes(String meno, int vek, String plemeno) {
+            super(meno, vek, "Pes");
+            this.plemeno = plemeno;
+        }
 
-    Vytvorte rozhrania pre nasledovné kategórie tovarov:
+        @Override
+        public void vydajZvuk() {
+            System.out.println(meno + " (" + plemeno + ") šteká: Haf haf!");
+        }
 
-    - `MaDrahyKov` s metódami `getRydzost`, `getMaterial`, `getVaha`
-    - `MaZnackuModel` s metódami `getZnacka`, `getModel`
-    - `Starozitnost`
-    - `VekoveObmedzenie`
+        @Override
+        public void specialnaSchopnost() {
+            System.out.println(meno + " aportuje loptičku!");
+        }
 
-!!! example "Úloha 10.3: Triedy tovarov"
+        public void straz() {
+            System.out.println(meno + " stráži zverinec.");
+        }
+    }
+    ```
 
-    Vytvorte triedy pre nasledovné tovary:
+    **Úloha navyše:** Vytvor objekt `Pes` a zavolaj `vydajZvuk()`, `specialnaSchopnost()` aj `straz()`.
 
-    - `Sperk` - implementuje `MaDrahyKov`
-    - `StarozitnySperk` - dedi z driedy `Sperk`, implementuje `Starozitnost`
-    - `Minca` - implementuje `MaDrahyKov`
-    - `Elektronika` - implementuje `MaZnackuModel`
-    - `MobilnyTelefon` - dedi z triedy `Elektronika`
-    - `Zbrane` - implementuje `MaZnackuModel` a `VekoveObmedzenie`
+!!! example "Úloha 3 – Vytvor podtriedy Macka a Papagaj"
+    Podľa vzoru z predchádzajúcej úlohy vytvor ďalšie dve podtriedy.
 
-    Pre každú triedu naimplementujte aj `toString`.
+    **Macka:**
+    ```java
+    class Macka extends Zviera {
+        public Macka(String meno, int vek) {
+            super(meno, vek, "Mačka");
+        }
 
-!!! example "Úloha 10.4: Sklad tovaru"
+        @Override
+        public void vydajZvuk() {
+            System.out.println(meno + " mňaučí: Mňau mňau!");
+        }
 
-    Vytvorte triedu `Sklad` s nasledovnou funkcionalitou:
+        @Override
+        public void specialnaSchopnost() {
+            System.out.println(meno + " sa elegantne schováva.");
+        }
 
-    - pridanie tovaru
-    - odobranie tovaru
-    - vratenie zoznamu vsetkych veci v sklade
-    - celkovaHodnota
+        public void lov() {
+            System.out.println(meno + " loví myšku.");
+        }
+    }
+    ```
 
-    Vytvorte metódu main pre otestovanie funkčnosti.
+    **Papagaj:**
+    ```java
+    class Papagaj extends Zviera {
+        private String farba;
 
-!!! example "Úloha 10.5: Záložňa"
+        public Papagaj(String meno, int vek, String farba) {
+            super(meno, vek, "Papagáj");
+            this.farba = farba;
+        }
 
-    Vytvorte triedu `Zalozna` s konštruktorom a atribútmi:
-    
-    - sklad
-    - pokladňa (double)
+        @Override
+        public void vydajZvuk() {
+            System.out.println(meno + " (" + farba + ") hovorí: Ahoj! Ahoj!");
+        }
 
-    Vytvorte metódy:
+        @Override
+        public void specialnaSchopnost() {
+            System.out.println(meno + " letí po zverinci!");
+        }
 
-    - odkup tovaru (zmenší pokladňu a zvýši sklad)
-    - predaj tovaru
-    - splatenie tovaru - ako predaj, ale použije zaloznu cenu plus úrok
+        public void opakuj(String veta) {
+            System.out.println(meno + " opakuje: " + veta);
+        }
+    }
+    ```
 
-    Vytvorte príklad použitia vyššie uvedených tried. Na sklade aby ste mali aspoň 10 tovarov.
+    **Overenie:** Vytvor aspoň jednu mačku a jedného papagája a zavolaj ich prepisované metódy.
 
-!!! example "Úloha 10.6: Diagram tried"
+!!! example "Úloha 4 – Vytvor triedu Zverinec (základ)"
+    Vytvor triedu, ktorá bude spravovať zvieratá. Použi `ArrayList`.
 
-    Vytvorte diagram tried napr. v nástroji Mermaid pre triedy z predchádzajúcich úloh. V diagrame vhodne znázornite vzťahy medzi jednotlivými triedami.
+    ```java
+    import java.util.ArrayList;
 
-!!! example "Úloha 10.7: Textové ovládanie"
+    class Zverinec {
+        private String nazov;
+        private ArrayList<Zviera> zvierata;
 
-    Vytvorte triedu `TextoveUI`, ktoré bude poskytovať textové ovládanie pre prácu so 
-    záložňou, teda umožní predaj, odkup a splatenie
+        public Zverinec(String nazov) {
+            this.nazov = nazov;
+            this.zvierata = new ArrayList<>();
+        }
 
-    Vytvorte hlavný vstup do programu.
+        public void pridajZviera(Zviera z) {
+            zvierata.add(z);
+            System.out.println("Do zverinca " + nazov + " bolo pridané zviera: " + z.meno);
+        }
 
-!!! example "Úloha 10.8: Trieda Historia"
+        public int pocetZvierat() {
+            return zvierata.size();
+        }
+    }
+    ```
 
-    Vytvorte triedu `Historia`, ktorá bude uchovávať históriu udalostí v záložni. Bude mať nasledovné metódy:
+    **Úloha:** Vytvor zverinec a pridaj do neho aspoň 3 rôzne zvieratá. Vypíš počet zvierat.
 
-    - `novyZaznam` - zapíše nový záznam
-    - `lastZaznamy` - vráti n posledných záznamov
+!!! example "Úloha 5 – Doimplementuj metódy v Zverinci"
+    Do triedy `Zverinec` doplň nasledujúce metódy:
 
-    Upravte triedu `Sklad` a `Zalozna` tak, aby sa pri zmenéch zapísala udalosť do histórie.
+    ```java
+    public void vypisVsetkyZvierata() {
+        System.out.println("\n=== Zvieratá v zverinci " + nazov + " ===");
+        if (zvierata.isEmpty()) {
+            System.out.println("Zverinec je prázdny.");
+            return;
+        }
+        for (Zviera z : zvierata) {
+            z.info();
+        }
+    }
 
-    Upravte triedu `TextoveUI` tak, aby v nej bola možnosť vypísať posledné záznamy z histórie.
+    public void vsetkyVydajuZvuk() {
+        System.out.println("\n=== Všetky zvieratá vydávajú zvuk ===");
+        for (Zviera z : zvierata) {
+            z.vydajZvuk();
+        }
+    }
 
-!!! example "Úloha 10.9: Analytika"
+    public void nakrmVsetky() {
+        System.out.println("\n=== Kŕmenie zvierat ===");
+        for (Zviera z : zvierata) {
+            z.nakrmSa();
+        }
+    }
 
-    Vytvorte triedu `Analytika` s nasledovnými metódami:
+    public void predvedSpecialneSchopnosti() {
+        System.out.println("\n=== Špeciálne schopnosti ===");
+        for (Zviera z : zvierata) {
+            z.specialnaSchopnost();
+        }
+    }
+    ```
 
-    - `predatelnyTovar` - zoznam tovarov, ktorá sú po dobe splatnosti
-    - `najdrahsiTovar`
-    - `najstarsiTovar`
-    - `priemernaCena`
-    - `poslednePredane`
+    **Otázka na zamyslenie:** Prečo v cykloch funguje volanie `z.vydajZvuk()` správne pre každé zviera inak?
 
-    Metódy naimplementujte a napíšte príklady použitia týchto metód.
-    
+!!! example "Úloha 6 – Vytvor triedu Main a naplň zverinec"
+    Vytvor hlavnú triedu a postupne naplň zverinec zvieratami.
+
+    ```java
+    public class Main {
+        public static void main(String[] args) {
+            Zverinec zoo = new Zverinec("Mestský zverinec");
+
+            Pes rex = new Pes("Rex", 4, "Nemecký ovčiak");
+            Pes luna = new Pes("Luna", 2, "Labrador");
+            Macka micka = new Macka("Micka", 3);
+            Macka tiger = new Macka("Tiger", 5);
+            Papagaj kiki = new Papagaj("Kiki", 6, "zelený");
+            Papagaj rio = new Papagaj("Rio", 1, "modrý");
+
+            zoo.pridajZviera(rex);
+            zoo.pridajZviera(luna);
+            zoo.pridajZviera(micka);
+            zoo.pridajZviera(tiger);
+            zoo.pridajZviera(kiki);
+            zoo.pridajZviera(rio);
+
+            System.out.println("\nPočet zvierat: " + zoo.pocetZvierat());
+            zoo.vypisVsetkyZvierata();
+        }
+    }
+    ```
+
+    **Doplň:** Zavolaj aj zvyšné metódy zverinca (`vsetkyVydajuZvuk`, `nakrmVsetky`, `predvedSpecialneSchopnosti`).
+
+!!! example "Úloha 7 – Špecifické metódy a záverečné testovanie"
+    Doplň do `main` volanie špecifických metód podtried a otestuj celý program.
+
+    ```java
+    System.out.println("\n=== Špecifické akcie ===");
+    rex.straz();
+    micka.lov();
+    kiki.opakuj("Dobrý deň, vitajte v zverinci!");
+    ```
+
+    **Rozšírenie (voliteľné):**
+    - Pridaj do zverinca ešte jedno zviera vlastného výberu (napr. `Lev`).
+    - Vytvor metódu `najdiZviera(String meno)` v triede `Zverinec`, ktorá vráti zviera podľa mena (alebo `null`).
+
+    **Kontrola výsledku:**  
+    Program by mal vypísať informácie o všetkých zvieratách, ich zvuky, kŕmenie, špeciálne schopnosti a konkrétne akcie vybraných zvierat.
