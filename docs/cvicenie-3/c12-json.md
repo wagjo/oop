@@ -67,7 +67,7 @@ Vyskúšame si načítať JSON, ktorý obsahuje informácie o osobách. Každá 
 
 ## Dátový model v Jave
 
-Jackson nám ponúka viacero spôsobov, ako načítať a zapisovať dáta do JSON súboru. Ukážeme si jednoduchý postup pomocou anotácií. Na začiatku ne potrebné namapovať atribúty z JSON súboru na atribúty triedy. To urobíme pomocou anotácií v konštruktore (inak by sme museli mať setter metódy)
+Jackson nám ponúka viacero spôsobov, ako načítať a zapisovať dáta do JSON súboru. Ukážeme si jednoduchý postup pomocou anotácií. Na začiatku je potrebné namapovať atribúty z JSON súboru na atribúty triedy. To urobíme pomocou anotácií v konštruktore (inak by sme museli mať setter metódy)
 
 === "Dátový model s Jackson anotáciami"
 

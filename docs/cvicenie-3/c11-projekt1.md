@@ -84,7 +84,7 @@ Funkcionality:
 - Každý komponent má názov, cenu, kategóriu.
 - Možnosť manuálne vytvoriť PC zostavu
 - Možnosť automaticky vytvoriť zostavu do určitej sumy
-- Možnosž predať zostavu - odstránenie komponentov so skladu
+- Možnosť predať zostavu - odstránenie komponentov so skladu
 - Analytika: Výpis zostavy. 
 - Analytika: Výpis inventára podľa kategórií
 
@@ -152,7 +152,7 @@ Program na správu mesačného rozpočtu. Práca so súborom.
 Funkcionality:
 
 - Pomocou tried vhodne namodelovať mesačný rozpočet a položky
-- Mesacny rozpočet obsahuje položky
+- Mesačný rozpočet obsahuje položky
 - Položka má názov a kategóriu
 - Možnosť pridať a ubrať položky. Ku každej položke v rozpočte uviesť cenu
 - Analytika: Výpočet celkových výdavkov, výpis položiek podľa ceny a kategórie.

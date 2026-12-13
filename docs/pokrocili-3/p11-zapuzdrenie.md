@@ -1,8 +1,16 @@
 # Pokročílí 11: Zapuzdrenie
 
+<div class="md-has-sidebar" markdown>
+  <main markdown>
 V objektovo orientovanom programovaní máme 4 základné princípy: *zapuzdrenie, dedičnosť, polymorfizmus* a *abstrakciu*. 
 
 Dnešná téma je o zapudrení a rôznych technikách v Pythone na dosiahnutie zapuzdrenia.
+  </main>
+
+  <aside>
+<i>Prezentácia: <a href="../../assets/p11w.pdf">p11w.pdf</a></i>
+  </aside>
+</div>
 
 ## Zapuzdrenie
 
@@ -176,11 +184,27 @@ Vstupný bod do hry bude v súbore `__main.py__`
 
     1. Vytvorte modul `adventura/player.py`
 
-    1. V module vytvorte triedu `Player` s atribútom `_room_id`, ktorý sa načíta v konštruktore. Argument konštruktora nech sa volá `start_room_id`
+    1. Vložte do nej kód triedy Player:
 
-    1. Vytvorte getter a setter metódy `room_id` cez property dekorátor
+        ```python
+        class Player:
+            def __init__(self, start_room_id):
+                self._room_id = start_room_id
 
-    1. Vytvorte továrenskú metódu `from_dict(cls, data)`, ktorá vytvorí objekt zo slovníka `data` (pomocou rozbalenia parametrov ako sme si ukázali na minulej hodine)
+            @classmethod
+            def from_dict(cls, data):
+                return cls(**data)
+
+            @property
+            def room_id(self):
+                return self._room_id
+
+            @room_id.setter
+            def room_id(self, room_id):
+                self._room_id = room_id
+        ```
+
+    1. Prečítajte si kód triedy. Sú v nej konštruktor a getter a setter metódy.
 
     1. Overte funkčnosť pomocou nasledovného kódu:
 
@@ -188,7 +212,8 @@ Vstupný bod do hry bude v súbore `__main.py__`
         def test():
             test_player = Player.from_dict({"start_room_id": 1})
             test_player.room_id = 2
-            print("Test player.py: ", test_player.room_id)
+            assert test_player.room_id == 2
+            print("player module test OK")
 
         if __name__ == '__main__':
             test()
@@ -208,25 +233,32 @@ Vstupný bod do hry bude v súbore `__main.py__`
 
     1. Vytvorte modul `adventura/room.py`
 
-    1. V module vyvorte triedu `Room`, ktorá bude mať atribúty `_room_id`, `_label`, `_desc`, `_exits` a `_game_over`. Konštruktor nech má nasledovnú formu: `__init__(self, room_id, label, desc, exits=None, game_over=None)`
+    1. Vložte do nej kód triedy Room:
 
-    1. Vytvorte getter metódy `game_over`, `desc`, `label` pomocou dekorátorov
-
-    1. Vytvorte továrenskú metódu `from_dict(cls, data)`, ktorá vytvorí objekt zo slovníka `data` 
-
-    1. Hodnoty `exits` upravte tak, aby sa v triede uložil nie zoznam východov, ale index východov podľa ich názvu (`label`)
-
-        - V konštruktore upravte spracovanie vstupu `exists` nasledovne:
-
-            ```python
+        ```python
+        class Room:
+        def __init__(self, room_id, label, desc, exits=None, game_over=None):
             if exits is None:
                 exits = []
-            self._exits = {exit["label"]: exit for exit in exits}    
-            ```
+            self._room_id = room_id
+            self._label = label
+            self._desc = desc
+            self._exits = {exit["label"]: exit for exit in exits}
+            self._game_over = game_over
 
-        - Getter metóda `exits` má vrátiť iba zoznam názvov východov, teda `list(self._exits.keys())`
+        @classmethod
+        def from_dict(cls, data):
+            return cls(**data)
 
-        - Vytvorte metódu `exit(self, direction)`, ktorá vráti východ (celý dict) s daným názvom
+        @property
+        def exits(self):
+            return list(self._exits.keys())
+
+        def exit(self, direction):
+            return self._exits[direction]
+        ```
+
+    1. Vytvorte getter metódy `game_over`, `desc`, `label` pomocou dekorátorov
 
     1. Overte funkčnosť pomocou nasledovného kódu:
 
@@ -240,10 +272,18 @@ Vstupný bod do hry bude v súbore `__main.py__`
                                             "room_id": "2"
                                         }, {
                                             "label": "vychod",
-                                            "room_id": "3"}]})
-            print(test_room.label, test_room.desc, test_room.game_over)
-            print(test_room.exits)
-            print(test_room.exit("zapad"))
+                                            "room_id": "3"
+                                        }]})
+            assert test_room.label == "Čistinka"
+            assert test_room.desc == "Stojíš na kraji čistinky"
+            assert test_room.game_over is None
+            assert test_room.exits == ["zapad", "vychod"]
+            assert test_room.exit("zapad") == {
+                "label": "zapad",
+                "room_id": "2"
+            }
+
+            print("room module test OK")
 
         if __name__ == '__main__':
             test()
@@ -260,40 +300,57 @@ Vstupný bod do hry bude v súbore `__main.py__`
         from adventura.room import Room
         ```
 
-    1. Vytvorte triedu `Hra` s atribútmi `_player` a `_rooms`. Argumenty konštruktora nech sú `player` a `rooms`.
-
-    1. Vytvorte getter metódu `player` pomocou property dekorátora
-
-    1. Vytvorte továrenskú metódu `from_dict` s nasledovným kódom. Všimnite si, ako sa vytvára index miestností podľa ich id.
+    1. Vložte kód triedy Hra:
 
         ```python
-        @classmethod
-        def from_dict(cls, data):
-            player = Player.from_dict(data['player'])
-            rooms = {room["room_id"]: Room.from_dict(room) for room in data['rooms']}
-            return cls(player, rooms)
+        class Hra:
+            def __init__(self, player, rooms):
+                self._player = player
+                self._rooms = rooms
+
+            @classmethod
+            def from_dict(cls, data):
+                player = Player.from_dict(data['player'])
+                rooms = {room["room_id"]: Room.from_dict(room) for room in data['rooms']}
+                return cls(player, rooms)
+
+            def active_room(self):
+                return self._rooms[self.player.room_id]
+
+            def game_over(self):
+                room = self.active_room()
+                return room.game_over
+
+            def go(self, direction):
+                room = self.active_room()
+                exit = room.exit(direction)
+                new_room_id = exit['room_id']
+                self.player.room_id = new_room_id
         ```
 
-    1. Vytvorte metódu `active_room(self)`, ktorá vráti slovník miestnosti, v ktorej sa práve hráč nachádza
-
-    1. Vytvorte metódu `game_over(self)`, ktorá vráti hodnotu `game_over` z aktívnej miestnosti
+    1. Vytvorte getter metódu `player` pomocou property dekorátora
 
     1. Overte funkčnosť pomocou nasledovného kódu:
 
         ```python
         def test():
             test_hra = Hra.from_dict({"player": {"start_room_id": "1"},
-                                    "rooms": [{"room_id": "1",
-                                                "label": "Čistinka",
-                                                "desc": "Stojíš na kraji čistinky",
-                                                "exits": [{
-                                                    "label": "zapad",
-                                                    "room_id": "2"
-                                                }, {
-                                                    "label": "vychod",
-                                                    "room_id": "3"}]}]})
-            print(test_hra.player.room_id)
-            print(test_hra.active_room().label)
+                                      "rooms": [{"room_id": "1",
+                                                 "label": "Čistinka",
+                                                 "desc": "Stojíš na kraji čistinky",
+                                                 "exits": [{
+                                                     "label": "zapad",
+                                                     "room_id": "2"
+                                                 }, {
+                                                     "label": "vychod",
+                                                     "room_id": "3"}]
+                                                 }]})
+            assert test_hra.player.room_id == "1"
+            assert test_hra.active_room().label == "Čistinka"
+            assert test_hra.active_room().exits == ["zapad", "vychod"]
+            test_hra.go("zapad")
+            assert test_hra.player.room_id == "2"
+            print("hra module test OK")
 
         if __name__ == '__main__':
             test()
@@ -312,74 +369,83 @@ Vstupný bod do hry bude v súbore `__main.py__`
         from adventura.hra import Hra
         ```
 
-    1. Vytvorte triedu `Engine` s troma atribútmi, `_hra`, `_intro` a `_outro`. Argumenty konštruktora nazvite podobne.
-
-    1. Pridajte do triedy nasledovné továrenské metódy:
+    1. Vložte kód triedy Engine:
 
         ```python
-        @classmethod
-        def from_dict(cls, data):
-            hra = Hra.from_dict(data)
-            return cls(hra, data['intro'], data['outro'])
+        class Engine:
+            def __init__(self, hra, intro, outro):
+                self._hra = hra
+                self._intro = intro
+                self._outro = outro
 
-        @classmethod
-        def load_game(cls, json_path):
-            with open(json_path, encoding='utf-8') as json_file:
-                data = json.load(json_file)
-                return Engine.from_dict(data)
-        ```
-
-    1. Vytvorte metódu `intro(self)`, ktorá vypíše hodnotu atribútu intro na obrazovku a potom počká na stlačenie klávesy pomocou príkazu `input()`
-
-    1. Vytvorte metódu `game_over(self, msg)`, ktorá vypíše "GAME OVER", potom vypíše msg a nakoniec vypíše hodnotu atribútu `outro`
-
-    1. Vytvorte metódu `describe(self)`, ktorá Vypíše "Nachádzaš sa: " a názov aktívnej miestnosti. Aktívnu miestnosť získate z atribútu `_hra` zavolaním metódy `active_room()`. Potom nech vypíše popis miestnosti (atribút mestnosti `desc`). Nakoniec nech vypíše "Môžeš ísť: " a zoznam východov z miestnosti.
-
-    1. Pridajte do triedy metódu `action` s nasledovným kódom
-
-        ```python
-        def action(self):
-            try:
-                commands = input("Čo chceš urobiť?: ").split()
-                verb = commands[0]
-                noun = commands[1] if len(commands) > 1 else None
-                if verb == "help":
-                    print()
-                    print("!!!!!!!!!!!! HELP !!!!!!!!!!!!!!!!!!!!")
-                    print("Pre ukončenie hry napíš exit")
-                    print("Z miestnosti sa vieš presunúť príkazom go a smer, napríklad go vychod.")
-                    print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-                elif verb == "exit":
+            def action(self):
+                try:
+                    commands = input("Čo chceš urobiť?: ").split()
+                    verb = commands[0]
+                    noun = commands[1] if len(commands) > 1 else None
+                    if verb == "help":
+                        print()
+                        print("!!!!!!!!!!!! HELP !!!!!!!!!!!!!!!!!!!!")
+                        print("Z miestnosti sa vieš presunúť príkazom go a smer, ktorým sa chceš ubrať, napríklad go vychod.")
+                        print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1!!!")
+                    elif verb == "go":
+                        self._hra.go(noun)
+                except KeyboardInterrupt as ex:
                     return True
-                elif verb == "go":
-                    room = self._hra.active_room()
-                    exit = room.exit(noun)
-                    new_room_id = exit['room_id']
-                    self._hra.player.room_id = new_room_id
-            except KeyboardInterrupt as ex:
-                return True
-            except Exception as ex:
+                except Exception as ex:
+                    print()
+                    print("!!!!!!!!!!!! CHYBA !!!!!!!!!!!!!!!!!!!!")
+                    print("Nerozumiem príkazu. Ak si nevieš dať rady napíš help")
+                    print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!11!!")
+
+            def intro(self):
+                print(self._intro)
+                input("Stlač Enter pre pokračovanie...")
+
+            def game_over(self, msg):
                 print()
-                print("!!!!!!!!!!!! CHYBA !!!!!!!!!!!!!!!!!!!!")
-                print("Nerozumiem príkazu. Ak si nevieš dať rady napíš help")
+                print("!!!!!!!!!!!! GAME OVER !!!!!!!!!!!!!!")
+                print(msg)
                 print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-        ```
+                print(self._outro)
 
-    1. Pridajte do triedy metódu `play` s nasledovným kódom
+            def describe(self):
+                room = self._hra.active_room()
+                player = self._hra.player
+                print()
+                print("--------------------------------------------------------------------------")
+                print("Nachádzaš sa:", room.label)
+                print("--------------------------------------------------------------------------")
+                print("\n".join(textwrap.wrap(room.desc, width=70)))
+                print()
+                if len(room.exits) > 0:
+                    print("Môžeš ísť:", ", ".join(room.exits))
+                print("--------------------------------------------------------------------------")
 
-        ```python
-        def play(self):
-            self.intro()
-            while True:
-                self.describe()
-                game_over_msg = self._hra.game_over()
-                if game_over_msg:
-                    self.game_over(game_over_msg)
-                    break
-                should_quit = self.action()
-                if should_quit:
-                    self.game_over("Vzdal si to skôr ako si stihol nájsť poklad!")
-                    break
+            def play(self):
+                self.intro()
+                while True:
+                    self.describe()
+                    game_over_msg = self._hra.game_over()
+                    if game_over_msg:
+                        self.game_over(game_over_msg)
+                        break
+                    should_quit = self.action()
+                    if should_quit:
+                        self.game_over("Vzdal si to skôr ako si stihol nájsť poklad!")
+                        break
+
+
+            @classmethod
+            def from_dict(cls, data):
+                hra = Hra.from_dict(data)
+                return cls(hra, data['intro'], data['outro'])
+
+            @classmethod
+            def load_game(cls, json_path):
+                with open(json_path, encoding='utf-8') as json_file:
+                    data = json.load(json_file)
+                    return Engine.from_dict(data)
         ```
 
 !!! example "Úloha 11.6: Vstupný bod programu"
@@ -405,38 +471,19 @@ Vstupný bod do hry bude v súbore `__main.py__`
 
 ## Úlohy na precvičenie
 
-!!! example "Úloha 11.7: Krajší výstup"
-
-    1. Upravte vypísanie popisu miestnosti tak, aby sa text zalomil na 70 znakov
-
-    1. Upravte text pri Game over tak, aby text vypisoval medzi riadkami výkričníkov, tak ako sa to vypisuje pri HELP
-
-    1. Upravte text v metóde `describe`, aby bol výpis prehľadnejší, napr. aby sa to vypisovalo takto:
-
-        ```
-        --------------------------------------------------------------------------
-        Nachádzaš sa: Čistinka
-        --------------------------------------------------------------------------
-        Stojíš na kraji čistinky, cez ktorú preteká zurčivý potôčik. Slniečko
-        svieti a vo vzduchu cítiť rannú vôňu trávy. V strede čistinky je veľký
-        pník a okolo neho rastú huby. Na západ vedie cesta do lesa. Cez
-        potôčik ide drevená lávka, a po nej pokračuje chodník na východ.
-
-        Môžeš ísť: zapad, vychod
-        --------------------------------------------------------------------------
-        Čo chceš urobiť?: _
-        ```
-
-!!! example "Úloha 11.8: Jednoduchší prechod medzi miestnosťami"
+!!! example "Úloha 11.7: Jednoduchší prechod medzi miestnosťami"
 
     Na prechod medzi miestnosťami je potrebné napísať príkaz `go` a potom smer, ktorým sa chcem vydať, napríklad `go vychod`.
 
     Upravte metódu action tak, aby sa navyše dalo prechádzať medzi miestnosťami iba tak, že sa napíše smer cesty, napr. `vychod`. Teda `go` sa bude dať použiť, ale pôjde to aj bez neho.
 
-!!! example "Úloha 11.9: Vlastný svet"
+    BONUS: zmeňte program tak, aby stačilo napísať prvé písmeno smeru, teda napr. `v`, `z`, `s`, `j`.
 
-    Miestnosti a ich prepojenia sa načítavaju zo súboru `hra11.json`. Vytvorte si vlastný súbor a vymyslite si aspon 5 prepojených miestností. Dajte hru zahrať svojmu susedovi.
+!!! example "Úloha 11.8: Reštart hry"
 
+    Zmeňte program tak, aby sa po Game Over opýtalo, či chcete novú hru a ak áno spustila by sa nová hra.
+
+    Pridajte príkaz `exit`, ktorý ukončí hru predšasne
 
 ## Zhrnutie cvičenia
 
@@ -491,10 +538,14 @@ Vstupný bod do hry bude v súbore `__main.py__`
 
 !!! warning "Skúšanie a kontrola vedomostí"
 
-    Okruhy otázok na test:
+    Ústne skúšanie:
 
     - Čo je zapuzdrenie, čo je jeho cieľom
     - Modifikátory prístupu v Pythone
     - Getter a Setter metódy
     - Property funkcionalita
     - Property dekorátor
+
+    Praktické skúšanie:
+
+    - Napíšte kód triedy osoba so súkromnými atribútmi meno a vek. Vytvorte konštruktor a gettery. Vytvorte setter pre atribút vek. Napíšte main, v ktorom vytvorte 2 objekty triedy Osoba. Vypíšte ich atribúty pomocou getterov.
