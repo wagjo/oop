@@ -32,7 +32,7 @@ V IntelliJ IDEA projekte si tieto knižnice vieme pridať nasledovným spôsobom
 
 1. Nakoniec pridáme knižnicu `com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.20.1`
 
-V zozoname sa nám automaticky objavia aj knižnice jackson-core a jackson-annotations. To je preto, lebo knižnica jackson-databind má v sebe uvedenú závislosť na týchto knižniciach a teda IntelliJ IDEA stiahne a importuje aj tie ostatné.
+V zozname sa nám automaticky objavia aj knižnice jackson-core a jackson-annotations. To je preto, lebo knižnica jackson-databind má v sebe uvedenú závislosť na týchto knižniciach a teda IntelliJ IDEA stiahne a importuje aj tie ostatné.
 
 ## Príklad - Osoba
 

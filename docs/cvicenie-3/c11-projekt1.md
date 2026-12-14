@@ -7,6 +7,8 @@ Na tomto cvičení sa rozdelíte do skupín po 3 a vyberiete si jedno zo zadaní
 
 Na vypracovanie zadania máte 2 týždne. Po odovzdaní svoj projekt odprezentujete na hodine. Za projekt budete ohodnotení známkou.
 
+Deadline je piatok 15.1.2027
+
 Odovzdanie projektu po termíne znamená zníženie známky z projektu. Nesplnenie niektorých častí zadania znamená zníženie známky. Minimálne požiadavky:
 
 - Java Projekt na GitHube
