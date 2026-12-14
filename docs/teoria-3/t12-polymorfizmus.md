@@ -1,10 +1,18 @@
 # Teória 12: Polymorfizmus
 
+<div class="md-has-sidebar" markdown>
+  <main markdown>
 Tretí princíp objektovo orientovaného programovania sa volá Polymorfizmus. 
 
 Polymorfizmus znamená „mnohotvárnosť“ — schopnosť, aby metóda mohla mať rôzne správanie v závislosti od triedy, teda typu objektu, ktorý bol pri volaní metódy použitý.
 
 V Jave to znamená, že referencia typu rodiča môže ukazovať na objekt potomka a pri volaní metódy sa použije verzia metódy z reálneho typu objektu, nie z typu premennej.
+</main>
+  <aside>
+<i>Prezentácia: <a href="../../assets/t12w.pdf">t12w.pdf</a></i>
+  </aside>
+</div>
+
 
 
 ## Polymorfizmus
