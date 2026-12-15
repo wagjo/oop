@@ -237,25 +237,25 @@ Vstupný bod do hry bude v súbore `__main.py__`
 
         ```python
         class Room:
-        def __init__(self, room_id, label, desc, exits=None, game_over=None):
-            if exits is None:
-                exits = []
-            self._room_id = room_id
-            self._label = label
-            self._desc = desc
-            self._exits = {exit["label"]: exit for exit in exits}
-            self._game_over = game_over
+            def __init__(self, room_id, label, desc, exits=None, game_over=None):
+                if exits is None:
+                    exits = []
+                self._room_id = room_id
+                self._label = label
+                self._desc = desc
+                self._exits = {exit["label"]: exit for exit in exits}
+                self._game_over = game_over
 
-        @classmethod
-        def from_dict(cls, data):
-            return cls(**data)
+            @classmethod
+            def from_dict(cls, data):
+                return cls(**data)
 
-        @property
-        def exits(self):
-            return list(self._exits.keys())
+            @property
+            def exits(self):
+                return list(self._exits.keys())
 
-        def exit(self, direction):
-            return self._exits[direction]
+            def exit(self, direction):
+                return self._exits[direction]
         ```
 
     1. Vytvorte getter metódy `game_over`, `desc`, `label` pomocou dekorátorov
